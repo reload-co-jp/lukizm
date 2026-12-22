@@ -1,0 +1,404 @@
+{
+  "version": "features-0.1.0",
+  "faceMethod": "mediapipe-478-frontal-2d",
+  "bodyMethod": "tape-measure",
+  "referenceNote": "顔の基準値はMediaPipeの標準顔モデル(canonical face model)を正面投影して同じ計算式で求めた値。左右差のみ設計値。身体の基準値と、すべての尺度(scale)は合成データ用の設計値であり、実在集団の平均・標準偏差ではない。",
+  "face": [
+    {
+      "id": "faceAspect",
+      "name": "顔の縦横比",
+      "part": "contour",
+      "unit": "ratio",
+      "reference": 1.153,
+      "scale": 0.06,
+      "digits": 2,
+      "definition": "顔高を顔幅で割った値。大きいほど縦に長い。",
+      "formula": "顔高(10–152) ÷ 顔幅(234–454)",
+      "landmarks": [
+        10,
+        152,
+        234,
+        454
+      ],
+      "lowLabel": "横に広い",
+      "highLabel": "縦に長い"
+    },
+    {
+      "id": "foreheadRatio",
+      "name": "額幅の比",
+      "part": "contour",
+      "unit": "ratio",
+      "reference": 0.82,
+      "scale": 0.03,
+      "digits": 2,
+      "definition": "こめかみ上部の幅を顔幅で割った値。",
+      "formula": "額幅(54–284) ÷ 顔幅",
+      "landmarks": [
+        54,
+        284,
+        234,
+        454
+      ],
+      "lowLabel": "額が狭い",
+      "highLabel": "額が広い"
+    },
+    {
+      "id": "jawRatio",
+      "name": "下顎幅の比",
+      "part": "contour",
+      "unit": "ratio",
+      "reference": 0.775,
+      "scale": 0.04,
+      "digits": 2,
+      "definition": "下顎角付近の幅を顔幅で割った値。",
+      "formula": "下顎幅(172–397) ÷ 顔幅",
+      "landmarks": [
+        172,
+        397,
+        234,
+        454
+      ],
+      "lowLabel": "下顎が狭い",
+      "highLabel": "下顎が広い"
+    },
+    {
+      "id": "jawAngle",
+      "name": "顎角",
+      "part": "contour",
+      "unit": "deg",
+      "reference": 132.2,
+      "scale": 4,
+      "digits": 0,
+      "definition": "顔側点・下顎角付近・オトガイのなす角の左右平均。正面投影の角度であり、頭部X線写真の下顎角とは別の量。",
+      "formula": "∠(234, 172, 152) と ∠(454, 397, 152) の平均",
+      "landmarks": [
+        234,
+        172,
+        152,
+        454,
+        397
+      ],
+      "lowLabel": "角張る",
+      "highLabel": "なだらか"
+    },
+    {
+      "id": "chinHeight",
+      "name": "顎高の比",
+      "part": "contour",
+      "unit": "ratio",
+      "reference": 0.228,
+      "scale": 0.016,
+      "digits": 3,
+      "definition": "下唇下端からオトガイまでの高さを顔高で割った値。",
+      "formula": "(17–152) ÷ 顔高",
+      "landmarks": [
+        17,
+        152,
+        10
+      ],
+      "lowLabel": "顎が短い",
+      "highLabel": "顎が長い"
+    },
+    {
+      "id": "eyeWidth",
+      "name": "目の幅",
+      "part": "eyes",
+      "unit": "ratio",
+      "reference": 0.169,
+      "scale": 0.012,
+      "digits": 3,
+      "definition": "目頭から目尻までの幅(左右平均)を顔幅で割った値。",
+      "formula": "平均(33–133, 362–263) ÷ 顔幅",
+      "landmarks": [
+        33,
+        133,
+        362,
+        263
+      ],
+      "lowLabel": "目幅が狭い",
+      "highLabel": "目幅が広い"
+    },
+    {
+      "id": "eyeOpenness",
+      "name": "目の開き",
+      "part": "eyes",
+      "unit": "ratio",
+      "reference": 0.259,
+      "scale": 0.045,
+      "digits": 2,
+      "definition": "上下まぶた間の高さを目の幅で割った値。表情の影響を強く受ける。",
+      "formula": "平均(159–145, 386–374) ÷ 目の幅",
+      "landmarks": [
+        159,
+        145,
+        386,
+        374
+      ],
+      "lowLabel": "切れ長",
+      "highLabel": "縦に大きい"
+    },
+    {
+      "id": "eyeSpacing",
+      "name": "目の間隔",
+      "part": "eyes",
+      "unit": "ratio",
+      "reference": 0.243,
+      "scale": 0.016,
+      "digits": 3,
+      "definition": "左右の目頭の間隔を顔幅で割った値。",
+      "formula": "(133–362) ÷ 顔幅",
+      "landmarks": [
+        133,
+        362
+      ],
+      "lowLabel": "間隔が狭い",
+      "highLabel": "間隔が広い"
+    },
+    {
+      "id": "eyeTilt",
+      "name": "目尻の傾き",
+      "part": "eyes",
+      "unit": "deg",
+      "reference": 1.5,
+      "scale": 2.6,
+      "digits": 1,
+      "definition": "目頭から目尻への傾き(左右平均)。正の値は目尻が高い。",
+      "formula": "atan(高さの差 ÷ 水平距離)",
+      "landmarks": [
+        33,
+        133,
+        362,
+        263
+      ],
+      "lowLabel": "目尻が下がる",
+      "highLabel": "目尻が上がる"
+    },
+    {
+      "id": "browHeight",
+      "name": "眉の高さ",
+      "part": "brows",
+      "unit": "ratio",
+      "reference": 0.122,
+      "scale": 0.012,
+      "digits": 3,
+      "definition": "上まぶたから眉までの距離を顔高で割った値。",
+      "formula": "平均(105–159, 334–386) ÷ 顔高",
+      "landmarks": [
+        105,
+        159,
+        334,
+        386
+      ],
+      "lowLabel": "眉が低い",
+      "highLabel": "眉が高い"
+    },
+    {
+      "id": "browTilt",
+      "name": "眉の傾き",
+      "part": "brows",
+      "unit": "deg",
+      "reference": -10,
+      "scale": 3.5,
+      "digits": 1,
+      "definition": "眉頭から眉尻への傾き(左右平均)。負の値は眉尻が低い。",
+      "formula": "atan(高さの差 ÷ 水平距離)",
+      "landmarks": [
+        107,
+        70,
+        336,
+        300
+      ],
+      "lowLabel": "眉尻が下がる",
+      "highLabel": "眉尻が上がる"
+    },
+    {
+      "id": "noseWidth",
+      "name": "鼻幅の比",
+      "part": "nose",
+      "unit": "ratio",
+      "reference": 0.234,
+      "scale": 0.018,
+      "digits": 3,
+      "definition": "鼻翼の幅を顔幅で割った値。",
+      "formula": "(129–358) ÷ 顔幅",
+      "landmarks": [
+        129,
+        358
+      ],
+      "lowLabel": "鼻幅が狭い",
+      "highLabel": "鼻幅が広い"
+    },
+    {
+      "id": "noseLength",
+      "name": "鼻長の比",
+      "part": "nose",
+      "unit": "ratio",
+      "reference": 0.303,
+      "scale": 0.015,
+      "digits": 3,
+      "definition": "鼻根から鼻下点までの高さを顔高で割った値。",
+      "formula": "(168–2) ÷ 顔高",
+      "landmarks": [
+        168,
+        2
+      ],
+      "lowLabel": "鼻が短い",
+      "highLabel": "鼻が長い"
+    },
+    {
+      "id": "mouthWidth",
+      "name": "口幅の比",
+      "part": "mouth",
+      "unit": "ratio",
+      "reference": 0.321,
+      "scale": 0.024,
+      "digits": 3,
+      "definition": "左右の口角の間隔を顔幅で割った値。表情の影響を受ける。",
+      "formula": "(61–291) ÷ 顔幅",
+      "landmarks": [
+        61,
+        291
+      ],
+      "lowLabel": "口幅が狭い",
+      "highLabel": "口幅が広い"
+    },
+    {
+      "id": "lipThickness",
+      "name": "唇の厚さ",
+      "part": "mouth",
+      "unit": "ratio",
+      "reference": 0.398,
+      "scale": 0.05,
+      "digits": 2,
+      "definition": "上唇上端から下唇下端までの高さを口幅で割った値。",
+      "formula": "(0–17) ÷ 口幅",
+      "landmarks": [
+        0,
+        17,
+        61,
+        291
+      ],
+      "lowLabel": "唇が薄い",
+      "highLabel": "唇が厚い"
+    },
+    {
+      "id": "asymmetry",
+      "name": "左右差",
+      "part": "symmetry",
+      "unit": "ratio",
+      "reference": 0.014,
+      "scale": 0.005,
+      "digits": 3,
+      "definition": "左右の対応点を正中線で折り返したときのずれの平均を顔幅で割った値。撮影角度の影響を受ける。",
+      "formula": "平均|左点 − 折り返した右点| ÷ 顔幅",
+      "landmarks": [
+        10,
+        152,
+        168,
+        2
+      ],
+      "lowLabel": "左右差が小さい",
+      "highLabel": "左右差が大きい"
+    }
+  ],
+  "body": [
+    {
+      "id": "shoulderToHeight",
+      "name": "肩幅の比",
+      "part": "body",
+      "unit": "ratio",
+      "reference": 0.235,
+      "scale": 0.012,
+      "digits": 3,
+      "definition": "肩峰間の直線距離を身長で割った値。",
+      "formula": "肩幅 ÷ 身長",
+      "landmarks": [],
+      "lowLabel": "肩幅が狭い",
+      "highLabel": "肩幅が広い"
+    },
+    {
+      "id": "bustToHeight",
+      "name": "胸囲の比",
+      "part": "body",
+      "unit": "ratio",
+      "reference": 0.53,
+      "scale": 0.035,
+      "digits": 2,
+      "definition": "胸囲を身長で割った値。",
+      "formula": "胸囲 ÷ 身長",
+      "landmarks": [],
+      "lowLabel": "胸囲が小さい",
+      "highLabel": "胸囲が大きい"
+    },
+    {
+      "id": "waistToHeight",
+      "name": "ウエストの比",
+      "part": "body",
+      "unit": "ratio",
+      "reference": 0.45,
+      "scale": 0.04,
+      "digits": 2,
+      "definition": "ウエスト周径を身長で割った値。",
+      "formula": "ウエスト ÷ 身長",
+      "landmarks": [],
+      "lowLabel": "ウエストが細い",
+      "highLabel": "ウエストが太い"
+    },
+    {
+      "id": "highHipToHeight",
+      "name": "ハイヒップの比",
+      "part": "body",
+      "unit": "ratio",
+      "reference": 0.52,
+      "scale": 0.036,
+      "digits": 2,
+      "definition": "腸骨稜付近の周径を身長で割った値。",
+      "formula": "ハイヒップ ÷ 身長",
+      "landmarks": [],
+      "lowLabel": "腰まわりが小さい",
+      "highLabel": "腰まわりが大きい"
+    },
+    {
+      "id": "hipToHeight",
+      "name": "ヒップの比",
+      "part": "body",
+      "unit": "ratio",
+      "reference": 0.555,
+      "scale": 0.032,
+      "digits": 2,
+      "definition": "殿部最大周径を身長で割った値。",
+      "formula": "ヒップ ÷ 身長",
+      "landmarks": [],
+      "lowLabel": "ヒップが小さい",
+      "highLabel": "ヒップが大きい"
+    },
+    {
+      "id": "legToHeight",
+      "name": "股下の比",
+      "part": "body",
+      "unit": "ratio",
+      "reference": 0.455,
+      "scale": 0.014,
+      "digits": 3,
+      "definition": "股下高を身長で割った値。",
+      "formula": "股下 ÷ 身長",
+      "landmarks": [],
+      "lowLabel": "胴が長い",
+      "highLabel": "脚が長い"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "頬骨の突出度",
+      "reason": "正面1枚の写真では奥行きを確かな精度で計測できないため。3D計測の導入後に追加する。"
+    },
+    {
+      "name": "鼻高(鼻の突出量)",
+      "reason": "同上。MediaPipeのz座標は相対推定値であり、計測値として扱わない。"
+    },
+    {
+      "name": "生え際を基準とする顔高",
+      "reason": "上端の特徴点10は額上部のメッシュ端で、生え際(トリキオン)とは一致しないため、別の名称で扱う。"
+    }
+  ]
+}

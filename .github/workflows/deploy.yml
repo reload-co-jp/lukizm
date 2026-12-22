@@ -5,6 +5,9 @@ on:
     branches:
       - main
   workflow_dispatch:
+  # 許諾期限の切れた写真を外すため、毎日0時台(日本時間)に公開し直す
+  schedule:
+    - cron: "7 15 * * *"
 
 permissions:
   contents: read
@@ -21,6 +24,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      # 変数を設定した後は、取得に失敗したら公開を止める
+      - name: Checkout people data
+        if: vars.PEOPLE_DATA_REPOSITORY != ''
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.PEOPLE_DATA_REPOSITORY }}
+          ssh-key: ${{ secrets.PEOPLE_DATA_DEPLOY_KEY }}
+          path: people-data
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4

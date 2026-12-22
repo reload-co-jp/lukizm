@@ -1,0 +1,470 @@
+{
+  "version": "taxonomies-0.1.0",
+  "systems": [
+    {
+      "id": "poch",
+      "domain": "face",
+      "origin": "existing",
+      "name": "Pöch分類",
+      "version": "原典",
+      "purpose": "顔輪郭の記述",
+      "measurement": "観察者が顔の輪郭を10の図式と照合する。",
+      "status": "contested",
+      "statusNote": "評価者間の一致度が低いと報告されている。確立した客観分類ではない。",
+      "automation": "none",
+      "automationNote": "原典に数値基準がないため自動判定しない。近い概念の数値化は「輪郭プロトタイプ」で別に扱う。",
+      "references": [
+        "poch2025"
+      ],
+      "categories": [
+        {
+          "id": "elliptical",
+          "name": "Elliptical",
+          "nameJa": "楕円形",
+          "description": "上下がほぼ対称にすぼまる輪郭。"
+        },
+        {
+          "id": "oval",
+          "name": "Oval",
+          "nameJa": "卵形",
+          "description": "上が広く、顎へ向けて細くなる輪郭。"
+        },
+        {
+          "id": "inverted-oval",
+          "name": "Inverted Oval",
+          "nameJa": "逆卵形",
+          "description": "下が広く、額へ向けて細くなる輪郭。"
+        },
+        {
+          "id": "round",
+          "name": "Round",
+          "nameJa": "円形",
+          "description": "縦横の差が小さく、丸みのある輪郭。"
+        },
+        {
+          "id": "rectangular",
+          "name": "Rectangular",
+          "nameJa": "長方形",
+          "description": "縦に長く、額と下顎の幅が近い輪郭。"
+        },
+        {
+          "id": "square",
+          "name": "Square",
+          "nameJa": "正方形",
+          "description": "縦横の差が小さく、下顎が張る輪郭。"
+        },
+        {
+          "id": "rhombic",
+          "name": "Rhombic",
+          "nameJa": "菱形",
+          "description": "頬骨の位置が最も広く、額と顎が狭い輪郭。"
+        },
+        {
+          "id": "trapezoidal",
+          "name": "Trapezoidal",
+          "nameJa": "台形",
+          "description": "下顎が広く、額が狭い直線的な輪郭。"
+        },
+        {
+          "id": "inverted-trapezoidal",
+          "name": "Inverted Trapezoidal",
+          "nameJa": "逆台形",
+          "description": "額が広く、下顎が狭い直線的な輪郭。"
+        },
+        {
+          "id": "pentagonal",
+          "name": "Pentagonal",
+          "nameJa": "五角形",
+          "description": "側面が直線的で、下顎角から顎先へ狭まる輪郭。"
+        }
+      ]
+    },
+    {
+      "id": "orthodontic",
+      "domain": "face",
+      "origin": "existing",
+      "name": "矯正歯科の顔面分類",
+      "version": "概説",
+      "purpose": "医療(診断・治療計画)",
+      "measurement": "頭部X線規格写真や顔面写真による専門的な計測。",
+      "status": "domain-specific",
+      "statusNote": "医療目的の分類。本サイトは診断を行わない。",
+      "automation": "none",
+      "automationNote": "計測点と撮影条件が異なるため適用しない。",
+      "references": [],
+      "categories": [
+        {
+          "id": "short",
+          "name": "Brachyfacial",
+          "nameJa": "短顔型",
+          "description": "顔の高さが相対的に小さい型。"
+        },
+        {
+          "id": "average",
+          "name": "Mesofacial",
+          "nameJa": "標準型",
+          "description": "両者の中間にあたる型。"
+        },
+        {
+          "id": "long",
+          "name": "Dolichofacial",
+          "nameJa": "長顔型",
+          "description": "顔の高さが相対的に大きい型。"
+        }
+      ]
+    },
+    {
+      "id": "kao-type",
+      "domain": "face",
+      "origin": "existing",
+      "name": "顔タイプ診断",
+      "version": "概説",
+      "purpose": "美容・ファッション",
+      "measurement": "子供顔—大人顔、直線—曲線の2軸を診断者が判断する。",
+      "status": "unvalidated",
+      "statusNote": "実務上の診断法。再現性を示す査読研究は未確認。",
+      "automation": "none",
+      "automationNote": "印象評価であり、形態の計測値とは別の対象として扱う。",
+      "references": [],
+      "categories": [
+        {
+          "id": "child-curve",
+          "name": "Child / Curved",
+          "nameJa": "子供顔・曲線",
+          "description": "子供顔寄りで、曲線の印象が強い。"
+        },
+        {
+          "id": "child-straight",
+          "name": "Child / Straight",
+          "nameJa": "子供顔・直線",
+          "description": "子供顔寄りで、直線の印象が強い。"
+        },
+        {
+          "id": "adult-curve",
+          "name": "Adult / Curved",
+          "nameJa": "大人顔・曲線",
+          "description": "大人顔寄りで、曲線の印象が強い。"
+        },
+        {
+          "id": "adult-straight",
+          "name": "Adult / Straight",
+          "nameJa": "大人顔・直線",
+          "description": "大人顔寄りで、直線の印象が強い。"
+        }
+      ]
+    },
+    {
+      "id": "lk-outline",
+      "domain": "face",
+      "origin": "lukizm",
+      "name": "輪郭プロトタイプ",
+      "version": "lk-outline-0.1.0",
+      "purpose": "輪郭の数値的な比較",
+      "measurement": "縦横比・額幅・下顎幅・顎角の4特徴量について、6つの原型との距離から所属度を求める。",
+      "status": "provisional",
+      "statusNote": "原型の座標は設計値で、検証を受けていない。Pöch分類の数値化ではない。",
+      "automation": "implemented",
+      "automationNote": "所属度は6原型の中での相対値で、確率ではない。",
+      "references": [
+        "poch2025"
+      ],
+      "categories": [
+        {
+          "id": "balanced",
+          "name": "Balanced",
+          "nameJa": "均整",
+          "description": "基準値に近い輪郭。",
+          "prototype": {
+            "faceAspect": 1.153,
+            "foreheadRatio": 0.82,
+            "jawRatio": 0.775,
+            "jawAngle": 132
+          }
+        },
+        {
+          "id": "long",
+          "name": "Long",
+          "nameJa": "縦長",
+          "description": "縦横比が大きい輪郭。",
+          "prototype": {
+            "faceAspect": 1.255,
+            "foreheadRatio": 0.815,
+            "jawRatio": 0.775,
+            "jawAngle": 132
+          }
+        },
+        {
+          "id": "compact",
+          "name": "Compact",
+          "nameJa": "丸み",
+          "description": "縦横比が小さく、顎角がなだらかな輪郭。",
+          "prototype": {
+            "faceAspect": 1.065,
+            "foreheadRatio": 0.815,
+            "jawRatio": 0.765,
+            "jawAngle": 136
+          }
+        },
+        {
+          "id": "angular",
+          "name": "Angular",
+          "nameJa": "角張り",
+          "description": "下顎が広く、顎角が小さい輪郭。",
+          "prototype": {
+            "faceAspect": 1.11,
+            "foreheadRatio": 0.83,
+            "jawRatio": 0.845,
+            "jawAngle": 126
+          }
+        },
+        {
+          "id": "tapered",
+          "name": "Tapered",
+          "nameJa": "先細り",
+          "description": "額が広く、下顎が狭い輪郭。",
+          "prototype": {
+            "faceAspect": 1.16,
+            "foreheadRatio": 0.86,
+            "jawRatio": 0.7,
+            "jawAngle": 134
+          }
+        },
+        {
+          "id": "mid-wide",
+          "name": "Mid-wide",
+          "nameJa": "中央広がり",
+          "description": "額と下顎がともに狭く、頬の位置が広い輪郭。",
+          "prototype": {
+            "faceAspect": 1.165,
+            "foreheadRatio": 0.765,
+            "jawRatio": 0.715,
+            "jawAngle": 132
+          }
+        }
+      ]
+    },
+    {
+      "id": "lk-face-cluster",
+      "domain": "face",
+      "origin": "lukizm",
+      "name": "顔形状クラスター",
+      "version": "lk-face-cluster-0.1.0",
+      "purpose": "統計分類の手順確認",
+      "measurement": "16の顔特徴量を標準化し、K-meansで分ける。",
+      "status": "provisional",
+      "statusNote": "合成データから生成した分類。実在の人の類型を表すものではない。",
+      "automation": "implemented",
+      "automationNote": "区分はクラスタリングの手順確認(SIM-02)の結果から作った。所属度は確率ではない。",
+      "references": [
+        "loeffler2016"
+      ],
+      "categories": []
+    },
+    {
+      "id": "heath-carter",
+      "domain": "body",
+      "origin": "existing",
+      "name": "Heath-Carter",
+      "version": "2002マニュアルの計算式",
+      "purpose": "体格の記述",
+      "measurement": "皮下脂肪厚・骨幅・周径・身長・体重から3つの指標を計算する。",
+      "status": "established-method",
+      "statusNote": "計測手順と計算式が定まった方法。正確な値には訓練を受けた計測者が必要。",
+      "automation": "implemented",
+      "automationNote": "必要な計測値がそろった指標だけを計算する。",
+      "references": [
+        "heathcarter"
+      ],
+      "categories": [
+        {
+          "id": "endomorphy",
+          "name": "Endomorphy",
+          "nameJa": "内胚葉型",
+          "description": "相対的な脂肪量の指標。"
+        },
+        {
+          "id": "mesomorphy",
+          "name": "Mesomorphy",
+          "nameJa": "中胚葉型",
+          "description": "身長に対する筋骨格の頑健さの指標。"
+        },
+        {
+          "id": "ectomorphy",
+          "name": "Ectomorphy",
+          "nameJa": "外胚葉型",
+          "description": "相対的な細長さの指標。"
+        }
+      ]
+    },
+    {
+      "id": "ffit",
+      "domain": "body",
+      "origin": "existing",
+      "name": "FFIT",
+      "version": "Lee et al. (2007) の7形状の条件式",
+      "purpose": "衣服設計",
+      "measurement": "バスト・ウエスト・ハイヒップ・ヒップの差と比(単位はインチ)。",
+      "status": "contested",
+      "statusNote": "女性の体型を対象に作られた。計測位置の解釈の違いで分類が変わると報告されている。",
+      "automation": "partial",
+      "automationNote": "7形状を判定する。OvalとDiamondは条件式の閾値を確認できていないため判定しない。複数の条件に当てはまる場合はすべて示す。",
+      "references": [
+        "ffit2004",
+        "ffit2021"
+      ],
+      "categories": [
+        {
+          "id": "hourglass",
+          "name": "Hourglass",
+          "nameJa": "砂時計",
+          "description": "バストとヒップの差が小さく、ウエストが細い。"
+        },
+        {
+          "id": "bottom-hourglass",
+          "name": "Bottom Hourglass",
+          "nameJa": "下部砂時計",
+          "description": "砂時計に似て、ヒップがバストより大きい。"
+        },
+        {
+          "id": "top-hourglass",
+          "name": "Top Hourglass",
+          "nameJa": "上部砂時計",
+          "description": "砂時計に似て、バストがヒップより大きい。"
+        },
+        {
+          "id": "spoon",
+          "name": "Spoon",
+          "nameJa": "スプーン",
+          "description": "ヒップが大きく、ハイヒップの張り出しも大きい。"
+        },
+        {
+          "id": "triangle",
+          "name": "Triangle",
+          "nameJa": "三角形",
+          "description": "ヒップがバストより大きく、ウエストとの差が小さい。"
+        },
+        {
+          "id": "inverted-triangle",
+          "name": "Inverted Triangle",
+          "nameJa": "逆三角形",
+          "description": "バストがヒップより大きく、ウエストとの差が小さい。"
+        },
+        {
+          "id": "rectangle",
+          "name": "Rectangle",
+          "nameJa": "長方形",
+          "description": "バスト・ウエスト・ヒップの差が小さい。"
+        },
+        {
+          "id": "oval",
+          "name": "Oval",
+          "nameJa": "楕円形",
+          "description": "自動判定の対象外。"
+        },
+        {
+          "id": "diamond",
+          "name": "Diamond",
+          "nameJa": "菱形",
+          "description": "自動判定の対象外。"
+        }
+      ]
+    },
+    {
+      "id": "bodyscan",
+      "domain": "body",
+      "origin": "existing",
+      "name": "3D Body Scan分類",
+      "version": "Löffler-Wirth et al. (2016)",
+      "purpose": "研究",
+      "measurement": "3Dスキャンの多数の寸法を13のメタ指標にまとめ、自己組織化マップで分ける。",
+      "status": "research",
+      "statusNote": "ドイツ・ライプツィヒの成人集団から得られた15の体型。他の集団への一般化は別途検証が必要。",
+      "automation": "none",
+      "automationNote": "3Dスキャンデータが必要なため適用しない。",
+      "references": [
+        "loeffler2016"
+      ],
+      "categories": []
+    },
+    {
+      "id": "kibbe",
+      "domain": "body",
+      "origin": "existing",
+      "name": "Kibbe",
+      "version": "概説",
+      "purpose": "ファッション",
+      "measurement": "骨格・肉付き・直線性・曲線性を診断者が判断する。",
+      "status": "unvalidated",
+      "statusNote": "実務上の診断法。再現性を示す査読研究は未確認。",
+      "automation": "none",
+      "automationNote": "数値基準がないため適用しない。",
+      "references": [],
+      "categories": [
+        {
+          "id": "dramatic",
+          "name": "Dramatic",
+          "nameJa": "ドラマティック",
+          "description": "直線的で縦に長い印象とされる。"
+        },
+        {
+          "id": "natural",
+          "name": "Natural",
+          "nameJa": "ナチュラル",
+          "description": "骨格の幅が目立つ印象とされる。"
+        },
+        {
+          "id": "classic",
+          "name": "Classic",
+          "nameJa": "クラシック",
+          "description": "均整のとれた印象とされる。"
+        },
+        {
+          "id": "gamine",
+          "name": "Gamine",
+          "nameJa": "ガミン",
+          "description": "小柄で対照的な要素が混ざる印象とされる。"
+        },
+        {
+          "id": "romantic",
+          "name": "Romantic",
+          "nameJa": "ロマンティック",
+          "description": "曲線的で柔らかい印象とされる。"
+        }
+      ]
+    },
+    {
+      "id": "kokkaku",
+      "domain": "body",
+      "origin": "existing",
+      "name": "骨格診断",
+      "version": "概説",
+      "purpose": "ファッション",
+      "measurement": "骨格・肉付き・質感を診断者が判断する。",
+      "status": "unvalidated",
+      "statusNote": "実務上の診断法。再現性を示す査読研究は未確認。",
+      "automation": "none",
+      "automationNote": "数値基準がないため適用しない。",
+      "references": [],
+      "categories": [
+        {
+          "id": "straight",
+          "name": "Straight",
+          "nameJa": "ストレート",
+          "description": "厚みがあり、重心が高いとされる型。"
+        },
+        {
+          "id": "wave",
+          "name": "Wave",
+          "nameJa": "ウェーブ",
+          "description": "薄く、重心が低いとされる型。"
+        },
+        {
+          "id": "natural",
+          "name": "Natural",
+          "nameJa": "ナチュラル",
+          "description": "骨格や関節が目立つとされる型。"
+        }
+      ]
+    }
+  ]
+}

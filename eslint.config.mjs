@@ -7,7 +7,7 @@ import { fixupConfigRules } from "@eslint/compat"
 
 export default [
   { files: ["**/*.{js,mjs,cjs,ts,jsx,tsx}"] },
-  { ignores: [".next", "out", "next-env.d.ts", "next.config.js"] },
+  { ignores: ["public", ".next", "out", "next-env.d.ts", "next.config.js"] },
   pluginJs.configs.recommended,
   ...tseslint.configs.recommended,
   ...fixupConfigRules(pluginReact.configs.flat.recommended),
@@ -30,6 +30,22 @@ export default [
       react: {
         version: "detect",
       },
+    },
+  },
+  {
+    files: ["scripts/**"],
+    languageOptions: {
+      globals: Object.fromEntries(
+        [
+          "Buffer",
+          "console",
+          "createImageBitmap",
+          "document",
+          "fetch",
+          "process",
+          "URL",
+        ].map((name) => [name, "readonly"])
+      ),
     },
   },
 ]

@@ -44,3 +44,17 @@ lib-cov
 out/
 
 next-env.d.ts
+
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+
+# Copied at build time
+public/mediapipe/
+public/people/
+data/people/real.generated.json
+
+# 実在の人物の写真・許諾記録・計測値。公開リポジトリの履歴に残さない
+intake/
+people-data/

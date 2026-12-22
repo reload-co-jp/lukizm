@@ -4,6 +4,7 @@ import { Footer, Header, Main } from "@/components/elements/layout"
 import { GlobalStyle } from "@/components/ui/global-style"
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://lukizm.reload.co.jp"),
   title: {
     default: "Lukizm — 造形の図鑑と好みの探索",
     template: "%s | Lukizm",

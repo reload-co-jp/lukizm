@@ -17,7 +17,7 @@ pnpm dev
 | `pnpm lint`      | ESLint                     |
 | `pnpm format`    | Prettier                   |
 
-`main` へのpushでGitHub Pages(`/lukizm`)へ公開します。
+`main` へのpushでGitHub Pages(<https://lukizm.reload.co.jp>)へ公開します。独自ドメインは、リポジトリの Settings → Pages → Custom domain と、DNSのCNAMEレコード(`lukizm` → `reload-co-jp.github.io`)で設定します。
 
 ## 構成
 

@@ -8,20 +8,18 @@ import type { FeatureValues } from "@/lib/domain/types"
 
 export const VISION_MODEL_VERSION = "mediapipe-face-landmarker-float16-1"
 
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
-
 let instance: Promise<FaceLandmarker> | null = null
 const load = () => {
   instance ??= (async () => {
     const { FaceLandmarker } = await import("@mediapipe/tasks-vision")
     return FaceLandmarker.createFromOptions(
       {
-        wasmLoaderPath: `${BASE}/mediapipe/vision_wasm_internal.js`,
-        wasmBinaryPath: `${BASE}/mediapipe/vision_wasm_internal.wasm`,
+        wasmLoaderPath: "/mediapipe/vision_wasm_internal.js",
+        wasmBinaryPath: "/mediapipe/vision_wasm_internal.wasm",
       },
       {
         baseOptions: {
-          modelAssetPath: `${BASE}/models/face_landmarker.task`,
+          modelAssetPath: "/models/face_landmarker.task",
           delegate: "CPU",
         },
         runningMode: "IMAGE",

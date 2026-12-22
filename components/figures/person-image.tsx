@@ -13,12 +13,7 @@ const Pair = styled(
 export const PersonImageView = ({ image }: { image: PersonImage }) => {
   const name = personById(image.personId)?.name ?? ""
   if (image.imagePath) {
-    return (
-      <img
-        src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${image.imagePath}`}
-        alt={name}
-      />
-    )
+    return <img src={image.imagePath} alt={name} />
   }
   const face = featureRecord(image.imageId, "face")?.featureValues
   const body = featureRecord(image.imageId, "body")?.featureValues

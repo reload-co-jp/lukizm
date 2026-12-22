@@ -44,3 +44,11 @@ lib-cov
 out/
 
 next-env.d.ts
+
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+
+# Copied at build time
+public/mediapipe/

@@ -1,94 +1,64 @@
-# Next.js Static Site Template
+# Lukizm
 
-Next.js 16 + React 19 + TypeScript を使用した静的サイト生成のテンプレートリポジトリです。GitHub Pages へのデプロイが自動化されています。
+顔と身体の造形を特徴量で表し、自分の造形と好みを調べるための図鑑・研究サイトです。形態(測れる特徴)、認識(人の感じ方)、好みを分けて扱います。
 
-## 技術スタック
+## 開発
 
-- **Next.js** 16 - App Router / Static Export
-- **React** 19
-- **TypeScript** 5
-- **ESLint** 9 - Flat Config
-- **Prettier** 3
-
-## このテンプレートの使い方
-
-1. **「Use this template」ボタン**をクリックして新しいリポジトリを作成
-2. リポジトリをクローン
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
-   cd YOUR_REPO
-   ```
-3. 依存関係をインストール
-   ```bash
-   pnpm install
-   ```
-4. 開発サーバーを起動
-   ```bash
-   pnpm dev
-   ```
-
-## セットアップ後にやること
-
-### 1. `next.config.js` の修正
-
-`basePath` をリポジトリ名に変更してください：
-
-```js
-basePath: process.env.NODE_ENV === "production" ? "/YOUR_REPO_NAME" : "",
+```bash
+pnpm install
+pnpm dev
 ```
 
-### 2. `app/layout.tsx` の修正
+| コマンド         | 説明                       |
+| ---------------- | -------------------------- |
+| `pnpm build`     | 静的サイトを `/out` に出力 |
+| `pnpm test`      | テスト                     |
+| `pnpm typecheck` | 型チェック                 |
+| `pnpm lint`      | ESLint                     |
+| `pnpm format`    | Prettier                   |
 
-メタデータとサイト情報を更新してください：
+`main` へのpushでGitHub Pages(`/lukizm`)へ公開します。
 
-```tsx
-export const metadata: Metadata = {
-  title: "Your Site Title",
-  description: "Your site description",
-}
+## 構成
+
+| 場所             | 内容                                                           |
+| ---------------- | -------------------------------------------------------------- |
+| `app/`           | ページ                                                         |
+| `components/`    | 画面部品。スタイルは `lib/styled.tsx` のCSS-in-JSで書く        |
+| `lib/analysis/`  | 類似度・好みの推定・分類(画面から独立した関数)                 |
+| `lib/geometry/`  | 顔の特徴点と特徴量の相互変換。写真解析と作図で同じ計算式を使う |
+| `lib/vision/`    | MediaPipeによる顔特徴点の推定(ブラウザー内)                    |
+| `lib/store/`     | 利用者データの保存(IndexedDB)、同意、研究用の書き出し          |
+| `data/master/`   | 特徴量・分類体系・文献の定義                                   |
+| `data/people/`   | 人物・画像・特徴量                                             |
+| `data/research/` | 仮説・実験・検証結果                                           |
+| `data/models/`   | 分析から生成した分類モデル                                     |
+| `research/`      | Pythonの分析モジュール                                         |
+
+## 研究パイプライン
+
+```bash
+cd research
+pip install -r requirements.txt
+python -m lukizm_research.synthesize   # 合成データの再生成
+python -m lukizm_research.pipeline     # 分析の再実行(data/ を更新)
+python -m pytest
 ```
 
-### 3. GitHub Pages の設定
+好みの推定モデルは `lib/analysis/preference.ts` と `research/lukizm_research/preference.py` に同じ定義で実装しています。変更するときは両方を直し、版番号を上げてください。
 
-1. リポジトリの **Settings** → **Pages** へ移動
-2. **Source** を「GitHub Actions」に設定
+## データについて
 
-## ディレクトリ構成
+- 掲載中の人物60人は、乱数から作った合成モデルです。分析結果は手順の確認用で、仮説の根拠にはなりません。
+- 実在の人物を加えるときは、画像ごとに出典・ライセンス・帰属・許諾状態を記録します。許諾済み(`granted`)か許諾不要(`not-required`)以外の画像が1件でもあると、ビルドは失敗します。
+- 許諾が確認できていない画像や情報は、このリポジトリに置かないでください。
+- 特徴量の基準値と尺度は実在集団の統計値ではありません。詳細は `data/master/features.json` の `referenceNote` にあります。
 
-```
-.
-├── app/
-│   ├── layout.tsx      # ルートレイアウト
-│   ├── page.tsx        # ホームページ
-│   └── reset.css       # CSSリセット
-├── .github/
-│   └── workflows/
-│       ├── lint.yml    # リント自動実行
-│       └── deploy.yml  # GitHub Pages 自動デプロイ
-├── next.config.js      # Next.js 設定
-├── tsconfig.json       # TypeScript 設定
-├── eslint.config.mjs   # ESLint 設定
-└── .prettierrc.json    # Prettier 設定
-```
+## 利用者のデータ
 
-## スクリプト
+写真の解析、好みの推定、保存はすべて利用者の端末内で行い、送信しません。
 
-| コマンド         | 説明                                |
-| ---------------- | ----------------------------------- |
-| `pnpm dev`       | 開発サーバーを起動                  |
-| `pnpm build`     | 静的サイトをビルド（`/out` に出力） |
-| `pnpm lint`      | ESLint を実行                       |
-| `pnpm format`    | Prettier でコードをフォーマット     |
-| `pnpm typecheck` | TypeScript の型チェック             |
+## 外部資産
 
-## 機能
-
-- **静的サイト生成** - `next build` で `/out` に HTML を出力
-- **自動デプロイ** - main ブランチへの push で GitHub Pages に自動デプロイ
-- **自動リント** - push 時に ESLint / Prettier チェックを実行
-- **依存関係の自動更新** - Dependabot による週次チェック
-- **エディタ設定** - VS Code での自動フォーマット設定済み
-
-## ライセンス
-
-ISC
+- `public/models/face_landmarker.task`: MediaPipe Face Landmarker(Google、Apache License 2.0)
+- `public/mediapipe/`: ビルド時に `@mediapipe/tasks-vision` から複製(Apache License 2.0)

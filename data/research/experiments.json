@@ -1,0 +1,150 @@
+[
+  {
+    "experimentId": "SIM-01",
+    "hypothesisIds": [
+      "H2"
+    ],
+    "experimentName": "顔特徴量の主成分分析",
+    "experimentVersion": "0.1.0",
+    "methodology": "標準化した16特徴量のPCA。人物単位の復元抽出200回で、第1〜3主成分の方向の一致度(コサイン類似度の絶対値)を求める。",
+    "status": "pipeline-check",
+    "datasetVersion": "synthetic-0.1.0",
+    "modelVersion": null,
+    "createdAt": "2026-12-22"
+  },
+  {
+    "experimentId": "SIM-02",
+    "hypothesisIds": [
+      "H5"
+    ],
+    "experimentName": "顔形状のクラスタリング比較",
+    "experimentVersion": "0.1.0",
+    "methodology": "K-means、階層クラスタリング、GMM、自己組織化マップをK=2〜8で比較する。分離はSilhouette、安定性は復元抽出間のARIで評価する。",
+    "status": "pipeline-check",
+    "datasetVersion": "synthetic-0.1.0",
+    "modelVersion": null,
+    "createdAt": "2026-12-22"
+  },
+  {
+    "experimentId": "SIM-03",
+    "hypothesisIds": [
+      "H1"
+    ],
+    "experimentName": "同一人物の画像間の計測再現性",
+    "experimentVersion": "0.1.0",
+    "methodology": "複数画像を持つ人物について、特徴量ごとにICC(1,1)を求める。",
+    "status": "pipeline-check",
+    "datasetVersion": "synthetic-0.1.0",
+    "modelVersion": null,
+    "createdAt": "2026-12-22"
+  },
+  {
+    "experimentId": "SIM-04",
+    "hypothesisIds": [
+      "H6",
+      "H9"
+    ],
+    "experimentName": "比較回数と好みの推定精度",
+    "experimentVersion": "0.1.0",
+    "methodology": "既知の好みを持つ模擬回答者40人を作り、回答数10〜50回でモデルを推定する。推定に使わない人物どうしの比較でAUCを求め、ランダム比較と適応的比較を比べる。",
+    "status": "pipeline-check",
+    "datasetVersion": "synthetic-0.1.0",
+    "modelVersion": null,
+    "createdAt": "2026-12-22"
+  },
+  {
+    "experimentId": "PILOT-01",
+    "hypothesisIds": [
+      "H1",
+      "H4"
+    ],
+    "experimentName": "既存顔型分類の評価者間一致度",
+    "experimentVersion": "0.1.0",
+    "methodology": "複数の評価者がPöch分類で顔写真を判定し、Fleissのκを求める。",
+    "status": "planned",
+    "datasetVersion": null,
+    "modelVersion": null,
+    "createdAt": "2026-12-22"
+  },
+  {
+    "experimentId": "PILOT-02",
+    "hypothesisIds": [
+      "H2"
+    ],
+    "experimentName": "顔特徴量の抽出とPCA",
+    "experimentVersion": "0.1.0",
+    "methodology": "許諾済みの顔写真からMediaPipeで特徴量を抽出し、PCAを行う。",
+    "status": "planned",
+    "datasetVersion": null,
+    "modelVersion": null,
+    "createdAt": "2026-12-22"
+  },
+  {
+    "experimentId": "PILOT-03",
+    "hypothesisIds": [
+      "H4",
+      "H5"
+    ],
+    "experimentName": "顔の統計的クラスタリング",
+    "experimentVersion": "0.1.0",
+    "methodology": "PILOT-02の特徴量を複数の手法で分け、人間の判定とARI・NMIで比べる。",
+    "status": "planned",
+    "datasetVersion": null,
+    "modelVersion": null,
+    "createdAt": "2026-12-22"
+  },
+  {
+    "experimentId": "PILOT-04",
+    "hypothesisIds": [
+      "H6",
+      "H7",
+      "H9"
+    ],
+    "experimentName": "ペア比較による好みの推定",
+    "experimentVersion": "0.1.0",
+    "methodology": "20〜30人が1人30〜50回の比較に回答し、個人別モデルと全体モデルを推定する。",
+    "status": "planned",
+    "datasetVersion": null,
+    "modelVersion": null,
+    "createdAt": "2026-12-22"
+  },
+  {
+    "experimentId": "PILOT-05",
+    "hypothesisIds": [
+      "H6"
+    ],
+    "experimentName": "推定した好みによる人物推薦",
+    "experimentVersion": "0.1.0",
+    "methodology": "推薦結果をPrecision@K・NDCGと、理由への納得度で評価する。",
+    "status": "planned",
+    "datasetVersion": null,
+    "modelVersion": null,
+    "createdAt": "2026-12-22"
+  },
+  {
+    "experimentId": "PILOT-06",
+    "hypothesisIds": [
+      "H8"
+    ],
+    "experimentName": "数値的類似度と主観的類似度の比較",
+    "experimentVersion": "0.1.0",
+    "methodology": "似ているかどうかの評価を集め、特徴量の距離との相関を求める。",
+    "status": "planned",
+    "datasetVersion": null,
+    "modelVersion": null,
+    "createdAt": "2026-12-22"
+  },
+  {
+    "experimentId": "PILOT-07",
+    "hypothesisIds": [
+      "H1"
+    ],
+    "experimentName": "同一人物の写真条件による計測差",
+    "experimentVersion": "0.1.0",
+    "methodology": "複数画像を持つ10〜20人で、特徴量ごとのICCを求める。",
+    "status": "planned",
+    "datasetVersion": null,
+    "modelVersion": null,
+    "createdAt": "2026-12-22"
+  }
+]

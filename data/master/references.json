@@ -1,0 +1,58 @@
+[
+  {
+    "id": "poch2025",
+    "shortLabel": "Valladares et al. (2025)",
+    "citation": "Valladares, Lopez-Valdes, Farrera (2025) Technical Note: Reliability of Pöch’s facial shape classification system: A morphometric approach. Forensic Science International, 112435.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40043498/",
+    "verification": "抄録・著者公開リポジトリを確認。メキシコの973人を対象に、カテゴリーの冗長性と観察者間一致度の低さを報告。"
+  },
+  {
+    "id": "heathcarter",
+    "shortLabel": "Carter (2002)",
+    "citation": "Carter, J.E.L. (2002) The Heath-Carter Anthropometric Somatotype — Instruction Manual.",
+    "url": "https://ebooks.inflibnet.ac.in/antp06/chapter/heath-carter-methods-of-somatotyping/",
+    "verification": "原典PDFは未確認。計算式は大学教材による転載で確認。"
+  },
+  {
+    "id": "ffit2004",
+    "shortLabel": "Simmons et al. (2004)",
+    "citation": "Simmons, Istook, Devarajan (2004) Female Figure Identification Technique (FFIT) for Apparel. Journal of Textile and Apparel, Technology and Management.",
+    "url": "https://en.wikipedia.org/wiki/Female_body_shape",
+    "verification": "原典は未確認。Lee et al. (2007) の7形状の条件式を二次資料で確認。"
+  },
+  {
+    "id": "ffit2021",
+    "shortLabel": "Parker et al. (2021)",
+    "citation": "Parker, Hayes, Brownbridge, Gill (2021) Assessing the female figure identification technique’s reliability as a body shape classification system. Ergonomics 64(8), 1035–1051.",
+    "url": "https://e-space.mmu.ac.uk/627583",
+    "verification": "抄録を確認。1,679件の3Dスキャンで、計測位置の解釈の違いにより最大40%の人の分類が変わると報告。"
+  },
+  {
+    "id": "loeffler2016",
+    "shortLabel": "Löffler-Wirth et al. (2016)",
+    "citation": "Löffler-Wirth et al. (2016) Novel Anthropometry Based on 3D-Bodyscans Applied to a Large Population Based Cohort. PLoS ONE 11(7), e0159887.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4965021/",
+    "verification": "抄録を確認。約1万人の3Dスキャンから13のメタ指標と15の体型を抽出。"
+  },
+  {
+    "id": "wisetchat2024",
+    "shortLabel": "Wisetchat et al. (2024)",
+    "citation": "Wisetchat, Stevens, Frost (2024) Facial modeling and measurement based upon homologous topographical features. PLOS ONE 19(5), e0304561.",
+    "url": "https://doi.org/10.1371/journal.pone.0304561",
+    "verification": "抄録を確認。71個のパラメータを持つ顔モデルを80人の顔で検証。"
+  },
+  {
+    "id": "smpl2015",
+    "shortLabel": "Loper et al. (2015)",
+    "citation": "Loper, Mahmood, Romero, Pons-Moll, Black (2015) SMPL: A Skinned Multi-Person Linear Model. ACM Transactions on Graphics 34(6).",
+    "url": "https://smpl.is.tue.mpg.de/",
+    "verification": "未使用。モデルの利用には別途ライセンスの確認が必要。"
+  },
+  {
+    "id": "mediapipe",
+    "shortLabel": "MediaPipe Face Landmarker",
+    "citation": "Google AI Edge. MediaPipe Face Landmarker.",
+    "url": "https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker",
+    "verification": "顔特徴点の推定に使用。標準顔モデルを基準値の算出に使用。"
+  }
+]

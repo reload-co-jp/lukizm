@@ -1,24 +1,25 @@
-import { Footer, Header, Main, Title } from "@/components/elements/layout"
-import "./reset.css"
+import type { Metadata } from "next"
+import type { ReactNode } from "react"
+import { Footer, Header, Main } from "@/components/elements/layout"
+import { GlobalStyle } from "@/components/ui/global-style"
 
-export const metadata = {
-  title: "Page title",
-  description: "Page description",
+export const metadata: Metadata = {
+  title: {
+    default: "Lukizm — 造形の図鑑と好みの探索",
+    template: "%s | Lukizm",
+  },
+  description:
+    "顔と身体の造形を特徴量で表し、自分の造形と好みを調べるための図鑑・研究サイト。",
 }
 
-const RootLayout = ({ children }: { children: React.ReactNode }) => {
-  return (
-    <html lang="ja">
-      <body>
-        <Header>
-          <Title>Page title</Title>
-        </Header>
-        <Main>{children}</Main>
-        <Footer>
-          <p>&copy; My organization</p>
-        </Footer>
-      </body>
-    </html>
-  )
-}
+const RootLayout = ({ children }: { children: ReactNode }) => (
+  <html lang="ja">
+    <body>
+      <GlobalStyle />
+      <Header />
+      <Main>{children}</Main>
+      <Footer />
+    </body>
+  </html>
+)
 export default RootLayout

@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { PeopleNote } from "@/components/people/people-note"
 import { ShapeExplorer } from "@/components/shape-explorer"
 import {
   ButtonLink,
@@ -6,7 +7,6 @@ import {
   Row,
   Section,
   SubButtonLink,
-  SyntheticNote,
   Tag,
 } from "@/components/ui"
 import { styled } from "@/lib/styled"
@@ -75,7 +75,7 @@ const Page = () => (
       </Domains>
     </Section>
     <Section title="いま使えるデータ">
-      <SyntheticNote />
+      <PeopleNote />
     </Section>
   </>
 )

@@ -21,7 +21,8 @@ const transform = (
 
 describe("顔の特徴量", () => {
   it("作図した顔を計測すると元の特徴量に戻る", () => {
-    for (const { personId } of persons) {
+    for (const { personId, kind } of persons) {
+      if (kind !== "synthetic") continue
       const original = featureValues(personId, "face")
       const measured = extractFaceFeatures(buildFaceLandmarks(original))
       for (const { id, scale } of features.face) {

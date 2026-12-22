@@ -9,7 +9,12 @@ import {
   taxonomyById,
   featureById,
 } from "@/lib/data/master"
-import { featureValues, persons } from "@/lib/data/people"
+import {
+  allFeatureValues,
+  featureValues,
+  imagesOf,
+  persons,
+} from "@/lib/data/people"
 import type { ImageType } from "@/lib/domain/types"
 import { styled } from "@/lib/styled"
 import { PersonCard } from "./person-card"
@@ -26,7 +31,7 @@ const entries = persons.map((person) => {
   const face = featureValues(person.personId, "face")
   return {
     person,
-    values: { ...face, ...featureValues(person.personId, "body") },
+    values: allFeatureValues(person.personId),
     outline: outlineMembership(face)[0],
     cluster: clusterMembership(face)[0],
   }
@@ -42,6 +47,8 @@ export const PeopleBrowser = () => {
   const [sortId, direction] = sort.split(":")
   const list = entries.filter(
     (e) =>
+      imagesOf(e.person.personId, type).length > 0 &&
+      (!sortId || sortId in e.values) &&
       (!outline || e.outline.id === outline) &&
       (!cluster || e.cluster.id === cluster)
   )

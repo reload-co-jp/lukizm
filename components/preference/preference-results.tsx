@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react"
 import { IntervalRows } from "@/components/charts/interval-rows"
+import { effectiveKind, KindChoice } from "@/components/people/kind-choice"
 import { Loading, StoreError } from "@/components/store-error"
 import {
   ButtonLink,
@@ -24,8 +25,17 @@ import {
   COMPARISON_OPTIONS,
 } from "@/lib/analysis/user-preference"
 import { featureById } from "@/lib/data/master"
-import { DATASET_VERSION, imageById, personById } from "@/lib/data/people"
-import type { ComparisonType, PreferenceComparison } from "@/lib/domain/types"
+import {
+  datasetVersion,
+  imageById,
+  kindsFor,
+  personById,
+} from "@/lib/data/people"
+import type {
+  ComparisonType,
+  PersonKind,
+  PreferenceComparison,
+} from "@/lib/domain/types"
 import { remove } from "@/lib/store/db"
 import { useCollection } from "@/lib/store/hooks"
 
@@ -102,14 +112,16 @@ const History = ({ items }: { items: PreferenceComparison[] }) => {
 
 const Result = ({
   type,
+  kind,
   items,
 }: {
   type: ComparisonType
+  kind: PersonKind
   items: PreferenceComparison[]
 }) => {
   const { comparisons, observations, profile } = useMemo(
-    () => analyzePreference(items, type),
-    [items, type]
+    () => analyzePreference(items, type, kind),
+    [items, type, kind]
   )
   const validation = useMemo(
     () => crossValidate(observations, profile.featureIds.length),
@@ -220,7 +232,7 @@ const Result = ({
                 : "20件以上で計算します",
             ],
             ["モデルの版", profile.modelVersion],
-            ["データの版", DATASET_VERSION],
+            ["データの版", datasetVersion(kind)],
           ]}
         />
         <Muted>
@@ -235,6 +247,9 @@ const Result = ({
 export const PreferenceResults = () => {
   const { items, ready, error } = useCollection("comparisons")
   const [type, setType] = useState<ComparisonType>("face")
+  const [selectedKind, setKind] = useState<PersonKind | null>(null)
+  const kinds = kindsFor("preference", type)
+  const kind = effectiveKind(kinds, selectedKind)
   return (
     <Stack>
       <Choice
@@ -243,10 +258,11 @@ export const PreferenceResults = () => {
         onChange={setType}
         options={COMPARISON_OPTIONS}
       />
+      <KindChoice kinds={kinds} value={kind} onChange={setKind} />
       {error ? (
         <StoreError />
       ) : ready ? (
-        <Result type={type} items={items} />
+        <Result type={type} kind={kind} items={items} />
       ) : (
         <Loading />
       )}

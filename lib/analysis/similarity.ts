@@ -1,5 +1,5 @@
 import { features } from "@/lib/data/master"
-import type { FeatureValues } from "@/lib/domain/types"
+import type { FeatureValues, PersonKind } from "@/lib/domain/types"
 import { zScore } from "./standardize"
 
 export const SIMILARITY_VERSION = "similarity-0.1.0"
@@ -41,11 +41,15 @@ export const compareFeatures = (
   a: FeatureValues,
   b: FeatureValues,
   scope: SimilarityScope,
-  weights: Weights = {}
+  weights: Weights = {},
+  kind: PersonKind = "synthetic"
 ): SimilarityResult | null => {
   const details = scopeFeatureIds(scope)
     .filter((id) => id in a && id in b)
-    .map((id) => ({ id, difference: zScore(id, a[id]) - zScore(id, b[id]) }))
+    .map((id) => ({
+      id,
+      difference: zScore(id, a[id], kind) - zScore(id, b[id], kind),
+    }))
   const total = details.reduce((sum, d) => sum + (weights[d.id] ?? 1), 0)
   if (!total) return null
   const distance = Math.sqrt(
@@ -67,11 +71,18 @@ export const rankSimilar = <T>(
   target: FeatureValues,
   candidates: T[],
   valuesOf: (candidate: T) => FeatureValues,
-  scope: SimilarityScope
+  scope: SimilarityScope,
+  kind: PersonKind = "synthetic"
 ) =>
   candidates
     .flatMap((candidate) => {
-      const result = compareFeatures(target, valuesOf(candidate), scope)
+      const result = compareFeatures(
+        target,
+        valuesOf(candidate),
+        scope,
+        {},
+        kind
+      )
       return result ? [{ candidate, ...result }] : []
     })
     .toSorted((a, b) => a.distance - b.distance)

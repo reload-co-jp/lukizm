@@ -201,9 +201,3 @@ export const Choice = <T extends string>({
     ))}
   </ChoiceBox>
 )
-
-export const SyntheticNote = () => (
-  <Note title="掲載中の人物はすべて合成モデルです">
-    乱数で作った架空の造形を、特徴量から図に描いています。実在の人物・芸能人は、画像と計測の許諾を確認できるまで掲載しません。
-  </Note>
-)

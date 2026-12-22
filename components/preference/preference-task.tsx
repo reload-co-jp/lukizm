@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { useCallback, useEffect, useMemo, useState } from "react"
+import { effectiveKind, KindChoice } from "@/components/people/kind-choice"
 import { PersonImageView } from "@/components/figures/person-image"
 import { Loading, StoreError } from "@/components/store-error"
 import { Choice, Muted, Row, Stack, SubButton } from "@/components/ui"
@@ -16,10 +17,11 @@ import {
   COMPARISON_OPTIONS,
   poolOf,
 } from "@/lib/analysis/user-preference"
-import { DATASET_VERSION, imageById } from "@/lib/data/people"
+import { datasetVersion, imageById, kindOf, kindsFor } from "@/lib/data/people"
 import type {
   ComparisonOption,
   ComparisonType,
+  PersonKind,
   PreferenceComparison,
 } from "@/lib/domain/types"
 import { put, remove } from "@/lib/store/db"
@@ -33,7 +35,7 @@ const Pair = styled(
 & button{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:clamp(.5rem,2vw,1rem);display:grid;gap:.5rem;align-content:space-between;font-weight:600}
 & button:hover{border-color:var(--prefer)}
 & button:disabled{opacity:.6}
-& svg{max-height:52dvh}`
+& svg,& img{max-height:52dvh}`
 )
 const Others = styled(
   "div",
@@ -67,15 +69,21 @@ const OPTION_LABELS: Record<ComparisonOption, string> = {
 
 const Task = ({
   type,
+  kind,
   comparisons,
 }: {
   type: ComparisonType
+  kind: PersonKind
   comparisons: PreferenceComparison[]
 }) => {
-  const pool = useMemo(() => poolOf(type), [type])
+  const pool = useMemo(() => poolOf(type, kind), [type, kind])
   const nextPair = useCallback(
     (history: PreferenceComparison[]) => {
-      const { comparisons: own, profile } = analyzePreference(history, type)
+      const { comparisons: own, profile } = analyzePreference(
+        history,
+        type,
+        kind
+      )
       const adaptive = profile.sampleCount >= ADAPTIVE_FROM
       const seen = new Set(
         own.map((c) => pairKey(c.leftPersonImageId, c.rightPersonImageId))
@@ -87,12 +95,14 @@ const Task = ({
         strategy: adaptive ? ("adaptive" as const) : ("random" as const),
       }
     },
-    [pool, type]
+    [pool, type, kind]
   )
   const [pair, setPair] = useState(() => nextPair(comparisons))
   const [last, setLast] = useState<PreferenceComparison | null>(null)
   const [state, setState] = useState<"idle" | "saving" | "failed">("idle")
-  const count = comparisons.filter((c) => c.comparisonType === type).length
+  const count = comparisons.filter(
+    (c) => c.comparisonType === type && kindOf(c.leftPersonImageId) === kind
+  ).length
 
   const save = async (action: () => Promise<void>) => {
     setState("saving")
@@ -116,7 +126,7 @@ const Task = ({
         preferenceStrength: null,
         comparisonType: type,
         strategy: pair.strategy,
-        datasetVersion: DATASET_VERSION,
+        datasetVersion: datasetVersion(kind),
         experimentId: null,
         createdAt: new Date().toISOString(),
       }
@@ -247,6 +257,9 @@ const Task = ({
 export const PreferenceTask = () => {
   const { items, ready, error } = useCollection("comparisons")
   const [type, setType] = useState<ComparisonType>("face")
+  const [selectedKind, setKind] = useState<PersonKind | null>(null)
+  const kinds = kindsFor("preference", type)
+  const kind = effectiveKind(kinds, selectedKind)
   return (
     <Stack>
       <Choice
@@ -255,10 +268,16 @@ export const PreferenceTask = () => {
         onChange={setType}
         options={COMPARISON_OPTIONS}
       />
+      <KindChoice kinds={kinds} value={kind} onChange={setKind} />
       {error ? (
         <StoreError />
       ) : ready ? (
-        <Task key={type} type={type} comparisons={items} />
+        <Task
+          key={`${type}-${kind}`}
+          type={type}
+          kind={kind}
+          comparisons={items}
+        />
       ) : (
         <Loading />
       )}

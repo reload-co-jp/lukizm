@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { effectiveKind, KindChoice } from "@/components/people/kind-choice"
 import { PersonCard } from "@/components/people/person-card"
 import { Loading, StoreError } from "@/components/store-error"
 import {
@@ -21,8 +22,8 @@ import {
   type SimilarityScope,
 } from "@/lib/analysis/similarity"
 import { featureById } from "@/lib/data/master"
-import { featureValues, persons } from "@/lib/data/people"
-import type { ImageType } from "@/lib/domain/types"
+import { allFeatureValues, kindsFor, personsFor } from "@/lib/data/people"
+import type { ImageType, PersonKind } from "@/lib/domain/types"
 import { useCollection, useLatestAnalysis } from "@/lib/store/hooks"
 import { Feedback } from "./feedback"
 
@@ -38,6 +39,7 @@ const FACE_SCOPES: SimilarityScope[] = [
 export const SimilarPeople = () => {
   const { face, body, ready, error } = useLatestAnalysis()
   const feedback = useCollection("feedback").items
+  const [selectedKind, setKind] = useState<PersonKind | null>(null)
   const [selected, setSelected] = useState<SimilarityScope | null>(null)
 
   if (error) return <StoreError />
@@ -62,14 +64,14 @@ export const SimilarPeople = () => {
   const used = scopeFeatureIds(scope).filter((id) => id in target)
   const type: ImageType =
     scope === "full" ? "full" : scope === "body" ? "body" : "face"
+  const kinds = kindsFor("similar", type)
+  const kind = effectiveKind(kinds, selectedKind)
   const ranked = rankSimilar(
     target,
-    persons,
-    (p) => ({
-      ...featureValues(p.personId, "face"),
-      ...featureValues(p.personId, "body"),
-    }),
-    scope
+    personsFor("similar", type, kind),
+    (p) => allFeatureValues(p.personId),
+    scope,
+    kind
   ).slice(0, 12)
 
   return (
@@ -80,12 +82,15 @@ export const SimilarPeople = () => {
         onChange={setSelected}
         options={scopes.map((s) => [s, SCOPE_LABELS[s]] as const)}
       />
-      <Note title="測り方が違うデータを比べています">
-        自分の値は{face && "写真からの推定"}
-        {face && hasBody && "と"}
-        {hasBody && "メジャーによる実測"}
-        、人物の値は合成データです。順位は参考として見てください。
-      </Note>
+      <KindChoice kinds={kinds} value={kind} onChange={setKind} />
+      {kind === "synthetic" && (
+        <Note title="測り方が違うデータを比べています">
+          自分の値は{face && "写真からの推定"}
+          {face && hasBody && "と"}
+          {hasBody && "メジャーによる実測"}
+          、人物の値は合成データです。順位は参考として見てください。
+        </Note>
+      )}
       <Muted>最新の計測を使い、{used.length}個の特徴量で比べています。</Muted>
       <Grid>
         {ranked.map(({ candidate, score, details }) => {

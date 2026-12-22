@@ -4,9 +4,11 @@ import { useRouter, useSearchParams } from "next/navigation"
 import { useState } from "react"
 import { BodyFigure } from "@/components/figures/body-figure"
 import { FaceFigure } from "@/components/figures/face-figure"
+import { PersonImageView } from "@/components/figures/person-image"
 import {
   Choice,
   Muted,
+  Note,
   Panel,
   Scroll,
   Section,
@@ -20,8 +22,15 @@ import {
   type SimilarityScope,
 } from "@/lib/analysis/similarity"
 import { featureById, features, formatFeature } from "@/lib/data/master"
-import { featureValues, personById, persons } from "@/lib/data/people"
-import type { FeatureDomain } from "@/lib/domain/types"
+import {
+  featureRecord,
+  featureValues,
+  imagesOf,
+  kindOf,
+  personById,
+  persons,
+} from "@/lib/data/people"
+import type { FeatureDomain, FeatureValues } from "@/lib/domain/types"
 import { styled } from "@/lib/styled"
 
 const Pickers = styled(
@@ -53,7 +62,7 @@ const describe = (difference: number, a: string, b: string) => {
 export const CompareTool = () => {
   const params = useSearchParams()
   const router = useRouter()
-  const [domain, setDomain] = useState<FeatureDomain>("face")
+  const [selected, setDomain] = useState<FeatureDomain>("face")
   const pick = (key: string, fallback: number) => {
     const id = params.get(key)
     return id && personById(id) ? id : persons[fallback].personId
@@ -65,10 +74,24 @@ export const CompareTool = () => {
       scroll: false,
     })
 
+  const hasBody = [a, b].every((id) => featureRecord(id, "body"))
+  const domain = hasBody ? selected : "face"
+  const sameKind = kindOf(a) === kindOf(b)
+  const kind = sameKind ? kindOf(a) : "synthetic"
+  const compare = (scope: SimilarityScope) =>
+    compareFeatures(va, vb, scope, {}, kind)
+  const picture = (id: string, values: FeatureValues) => {
+    const photo = imagesOf(id, domain).find((i) => i.imagePath)
+    return photo ? (
+      <PersonImageView image={photo} />
+    ) : (
+      <Figure values={values} label={`${personById(id)!.name}の図`} />
+    )
+  }
   const [va, vb] = [featureValues(a, domain), featureValues(b, domain)]
   const [na, nb] = [personById(a)!.name, personById(b)!.name]
   const Figure = domain === "face" ? FaceFigure : BodyFigure
-  const result = compareFeatures(va, vb, domain)
+  const result = compare(domain)
   const difference = new Map(result?.details.map((d) => [d.id, d.difference]))
 
   return (
@@ -99,19 +122,28 @@ export const CompareTool = () => {
         label="比べる部位"
         value={domain}
         onChange={setDomain}
-        options={[
-          ["face", "顔"],
-          ["body", "身体"],
-        ]}
+        options={
+          hasBody
+            ? [
+                ["face", "顔"],
+                ["body", "身体"],
+              ]
+            : [["face", "顔"]]
+        }
       />
+      {!sameKind && (
+        <Note title="測り方が違う2人を比べています">
+          一方は写真からの推定値、もう一方は合成データです。差は参考として見てください。
+        </Note>
+      )}
       <Panel>
         <Trio>
           <figure>
-            <Figure values={va} label={`${na}の図`} />
+            {picture(a, va)}
             <figcaption>{na}</figcaption>
           </figure>
           <figure>
-            <Figure values={vb} label={`${nb}の図`} />
+            {picture(b, vb)}
             <figcaption>{nb}</figcaption>
           </figure>
           <figure>
@@ -132,7 +164,7 @@ export const CompareTool = () => {
             </thead>
             <tbody>
               {SCOPES[domain].map((scope) => {
-                const r = compareFeatures(va, vb, scope)
+                const r = compare(scope)
                 return (
                   <tr key={scope}>
                     <th scope="row">{SCOPE_LABELS[scope]}</th>

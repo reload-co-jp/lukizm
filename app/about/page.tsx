@@ -1,12 +1,6 @@
 import type { Metadata } from "next"
-import {
-  Lead,
-  Muted,
-  PageHeader,
-  Section,
-  Stack,
-  SyntheticNote,
-} from "@/components/ui"
+import { PeopleNote } from "@/components/people/people-note"
+import { Lead, Muted, PageHeader, Section, Stack } from "@/components/ui"
 import { references } from "@/lib/data/master"
 import { styled } from "@/lib/styled"
 
@@ -60,7 +54,7 @@ const Page = () => (
       </Text>
     </Section>
     <Section title="掲載している人物">
-      <SyntheticNote />
+      <PeopleNote />
     </Section>
     <Section title="参考文献" id="references">
       <Stack>

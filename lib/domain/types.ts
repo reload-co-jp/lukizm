@@ -34,6 +34,21 @@ export type Person = {
 export type PermissionStatus =
   "granted" | "not-required" | "pending" | "denied" | "expired"
 
+/** profile=人物ページ similar=似た人物の推薦 preference=好みの比較と推薦 */
+export type PermissionUse = "profile" | "similar" | "preference"
+
+export type ImagePermission = {
+  /** 契約書などを探すための管理番号。氏名や連絡先は書かない */
+  subjectRecordId: string
+  copyrightRecordId: string
+  /** 顔の特徴量を計測し、公開することへの許諾 */
+  measurement: boolean
+  uses: PermissionUse[]
+  grantedAt: string
+  /** 最終日(日本時間)。期限がなければ null */
+  expiresAt: string | null
+}
+
 export type ImageType = "face" | "body" | "full"
 
 export type PersonImage = {
@@ -46,6 +61,8 @@ export type PersonImage = {
   license: string
   attribution: string
   permissionStatus: PermissionStatus
+  /** 許諾を得た画像では必須 */
+  permission?: ImagePermission
   imageType: ImageType
   cameraAngle: string
   expression: string
@@ -66,6 +83,8 @@ export type PersonFeature = {
   confidence: number | null
   createdAt: string
 }
+
+export type PersonKind = Person["kind"]
 
 export type PeopleDataset = {
   datasetVersion: string

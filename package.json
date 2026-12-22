@@ -5,14 +5,15 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev": "node scripts/copy-mediapipe.mjs && next dev",
+    "dev": "node scripts/prepare-assets.mjs && next dev",
     "lint": "eslint",
-    "build": "node scripts/copy-mediapipe.mjs && next build",
+    "build": "node scripts/prepare-assets.mjs && next build",
     "start": "next start",
     "format": "prettier --write .",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "typecheck": "node scripts/prepare-assets.mjs && tsc --noEmit",
+    "test": "node scripts/prepare-assets.mjs && vitest run",
+    "test:watch": "node scripts/prepare-assets.mjs && vitest",
+    "people": "node scripts/people.mjs"
   },
   "keywords": [],
   "author": "",
@@ -40,6 +41,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "fake-indexeddb": "^6.2.9",
     "jsdom": "^31.3.0",
+    "playwright-core": "^1.66.1",
     "prettier": "^3.10.3",
     "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2"

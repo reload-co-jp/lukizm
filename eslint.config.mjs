@@ -32,4 +32,20 @@ export default [
       },
     },
   },
+  {
+    files: ["scripts/**"],
+    languageOptions: {
+      globals: Object.fromEntries(
+        [
+          "Buffer",
+          "console",
+          "createImageBitmap",
+          "document",
+          "fetch",
+          "process",
+          "URL",
+        ].map((name) => [name, "readonly"])
+      ),
+    },
+  },
 ]

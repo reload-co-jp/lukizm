@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { features, referenceValues } from "@/lib/data/master"
-import { featureValues, images, persons } from "@/lib/data/people"
+import { featureValues, images, persons as allPersons } from "@/lib/data/people"
 import type { PreferenceComparison } from "@/lib/domain/types"
 import {
   bodyFeatures,
@@ -20,6 +20,8 @@ import {
 } from "./preference"
 import { compareFeatures, rankSimilar } from "./similarity"
 import { featureIdsOf, vectorOf } from "./standardize"
+
+const persons = allPersons.filter((p) => p.kind === "synthetic")
 
 /** 再現可能な乱数 */
 const seeded = (seed: number) => () => {
@@ -135,7 +137,9 @@ describe("類似度", () => {
 
 describe("好みの推定", () => {
   const ids = featureIdsOf("face")
-  const faces = images.filter((i) => i.imageType === "face")
+  const faces = images.filter(
+    (i) => i.imageType === "face" && i.personId.startsWith("syn-")
+  )
   const pool = faces.map((i) => ({
     id: i.imageId,
     personId: i.personId,

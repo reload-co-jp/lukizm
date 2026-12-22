@@ -1,6 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
+import { effectiveKind, KindChoice } from "@/components/people/kind-choice"
 import { PersonCard } from "@/components/people/person-card"
 import { Loading, StoreError } from "@/components/store-error"
 import {
@@ -24,8 +25,8 @@ import {
   COMPARISON_OPTIONS,
 } from "@/lib/analysis/user-preference"
 import { featureById } from "@/lib/data/master"
-import { persons } from "@/lib/data/people"
-import type { ComparisonType } from "@/lib/domain/types"
+import { kindsFor, personsFor } from "@/lib/data/people"
+import type { ComparisonType, PersonKind } from "@/lib/domain/types"
 import { useCollection } from "@/lib/store/hooks"
 import { Feedback } from "./feedback"
 
@@ -61,20 +62,23 @@ export const PreferredPeople = () => {
   const { items, ready, error } = useCollection("comparisons")
   const feedback = useCollection("feedback").items
   const [type, setType] = useState<ComparisonType>("face")
+  const [selectedKind, setKind] = useState<PersonKind | null>(null)
+  const kinds = kindsFor("preference", type)
+  const kind = effectiveKind(kinds, selectedKind)
   const { profile } = useMemo(
-    () => analyzePreference(items, type),
-    [items, type]
+    () => analyzePreference(items, type, kind),
+    [items, type, kind]
   )
   const ranked = useMemo(
     () =>
-      persons
+      personsFor("preference", type, kind)
         .map((person) => ({
           person,
           result: scoreVector(profile, vectorOf(person.personId, type)),
         }))
         .toSorted((a, b) => b.result.score - a.result.score)
         .slice(0, 12),
-    [profile, type]
+    [profile, type, kind]
   )
 
   if (error) return <StoreError />
@@ -87,6 +91,7 @@ export const PreferredPeople = () => {
         onChange={setType}
         options={COMPARISON_OPTIONS}
       />
+      <KindChoice kinds={kinds} value={kind} onChange={setKind} />
       {profile.sampleCount < MIN_ANSWERS ? (
         <Empty
           title={`あと${MIN_ANSWERS - profile.sampleCount}回答で表示します`}

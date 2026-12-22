@@ -15,6 +15,28 @@
 
 契約書や連絡先は、このリポジトリに置かず、管理番号だけを記録します。
 
+## 初回の準備
+
+写真と人物データは、専用の非公開リポジトリに保存します。以下の `OWNER/REPO` は、そのリポジトリの名前に置き換えてください。
+
+1. READMEつきの非公開リポジトリを作成します(空のままでは、公開処理が取得に失敗します)。
+2. 公開処理が読み取るための鍵を作ります。
+
+   ```bash
+   ssh-keygen -t ed25519 -N "" -C "lukizm-deploy" -f lukizm-people-key
+   ```
+
+3. `lukizm-people-key.pub` の内容を、非公開リポジトリの Settings → Deploy keys に登録します。「Allow write access」は付けません。
+4. `lukizm-people-key` の内容を、このリポジトリの Settings → Secrets and variables → Actions → Secrets に `PEOPLE_DATA_DEPLOY_KEY` として登録します。
+5. 同じ画面の Variables に、`PEOPLE_DATA_REPOSITORY` を `OWNER/REPO` の形で登録します。
+6. 登録が済んだら、手元の鍵を2つとも削除します。
+
+登録作業をするパソコンでは、このリポジトリの直下に非公開リポジトリを取得します。
+
+```bash
+git clone https://github.com/OWNER/REPO.git people-data
+```
+
 ## 登録
 
 Chromeが必要です。写真は手元のパソコンで解析し、外部へ送りません。
@@ -46,6 +68,14 @@ pnpm people register real-example-name
 
 内容や写真を直したときは、同じコマンドをもう一度実行します。
 
+登録した内容は、非公開リポジトリへpushします。
+
+```bash
+git -C people-data add -A && git -C people-data commit -m "人物データを更新" && git -C people-data push
+```
+
+毎日0時台(日本時間)の自動公開で反映されます。すぐに反映するときは、GitHubの Actions → Deploy to GitHub Pages → Run workflow を実行します。
+
 ## 確認と削除
 
 ```bash
@@ -56,11 +86,20 @@ pnpm people list
 pnpm people remove real-example-name
 ```
 
-期限が切れた写真は、次のビルドから自動で外れます。すでに公開したサイトからは、公開し直すまで消えません。
+削除した後も、登録と同じ手順でpushします。許諾の撤回を受けたときは、自動公開を待たずに Run workflow を実行してください。
+
+期限が切れた写真は、毎日の自動公開で外れます。GitHubは、公開リポジトリに60日間動きがないと定期実行を止めます。止まるとメールが届くので、Actionsの画面から再開してください。
 
 ## 保存場所
 
-写真(`data/people/photos/`)、人物データ(`data/people/real.json`)、`intake/` はGitの管理対象外です。このリポジトリは公開されており、一度コミットすると、削除しても履歴から見えるためです。
+| 場所           | 内容                                                                           |
+| -------------- | ------------------------------------------------------------------------------ |
+| `people-data/` | 非公開リポジトリの作業コピー。`real.json` に人物と許諾の記録、`photos/` に写真 |
+| `intake/`      | 登録前の資料。手元だけに置き、どちらのリポジトリにも入りません                 |
+
+どちらもこのリポジトリのGit管理対象外です。このリポジトリは公開されており、一度コミットすると、削除しても履歴から見えるためです。
+
+非公開リポジトリでも、削除した写真は履歴に残ります。許諾の条件で複製の消去まで求められている場合は、履歴の書き換えか、リポジトリの作り直しが必要です。許諾の管理番号は、公開サイトのデータには含めません。
 
 ## 表示のしかた
 

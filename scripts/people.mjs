@@ -18,8 +18,8 @@ import { extractFaceFeatures } from "../lib/geometry/face.ts"
 import { qualityWarnings } from "../lib/geometry/quality.ts"
 import { extractLandmarks } from "./extract-landmarks.mjs"
 
-const DATASET = "data/people/real.json"
-const PHOTOS = "data/people/photos"
+const DATASET = "people-data/real.json"
+const PHOTOS = "people-data/photos"
 const master = JSON.parse(readFileSync("data/master/features.json", "utf8"))
 
 const fail = (message) => {
@@ -27,6 +27,16 @@ const fail = (message) => {
   process.exit(1)
 }
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"))
+/** 登録と削除は、非公開リポジトリの作業コピーに対してだけ行う */
+const requireDataRepository = () => {
+  if (!existsSync("people-data/.git")) {
+    fail(
+      "people-data/ に非公開リポジトリがありません。docs/people.md の「初回の準備」を参照してください。"
+    )
+  }
+}
+const REMIND =
+  "people-data/ の変更をコミットしてpushすると、次の公開で反映されます。"
 const writeJson = (path, value) =>
   writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`)
 
@@ -103,6 +113,7 @@ const create = (personId) => {
 }
 
 const register = async (personId) => {
+  requireDataRepository()
   const folder = `intake/${personId}`
   if (!existsSync(`${folder}/person.json`))
     fail(`${folder}/person.json がありません`)
@@ -211,10 +222,13 @@ const register = async (personId) => {
   )
   save(next)
   removePhotos(current, personId)
-  console.log(`${input.name} を登録しました(写真 ${images.length} 枚)`)
+  console.log(
+    `${input.name} を登録しました(写真 ${images.length} 枚)。${REMIND}`
+  )
 }
 
 const unregister = (personId) => {
+  requireDataRepository()
   const data = load()
   if (!data.persons.some((p) => p.personId === personId)) {
     fail(`${personId} は登録されていません`)
@@ -222,7 +236,7 @@ const unregister = (personId) => {
   save(drop(data, personId))
   removePhotos(data, personId)
   console.log(
-    `${personId} の写真・権利情報・計測値を削除しました。公開サイトからは次の公開で消えます。元の資料は intake/${personId} に残っています。`
+    `${personId} の写真・権利情報・計測値を削除しました。${REMIND}元の資料は intake/${personId} に残っています。`
   )
 }
 

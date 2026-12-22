@@ -19,7 +19,7 @@ for (const file of ["vision_wasm_internal.js", "vision_wasm_internal.wasm"]) {
 }
 
 // 許諾が有効な人物と写真だけを配信対象にする。期限切れはここで除かれる
-const source = "data/people/real.json"
+const source = "people-data/real.json"
 const all = existsSync(source)
   ? JSON.parse(readFileSync(source, "utf8"))
   : {
@@ -31,6 +31,12 @@ const all = existsSync(source)
       features: [],
     }
 const valid = withoutExpired(assertPublishable(all))
+// 契約の管理番号は確認が済めば不要なので、公開するデータに含めない
+for (const { permission } of valid.images) {
+  if (!permission) continue
+  permission.subjectRecordId = "確認済み"
+  permission.copyrightRecordId = "確認済み"
+}
 writeFileSync(
   "data/people/real.generated.json",
   `${JSON.stringify(valid, null, 2)}\n`
@@ -39,7 +45,7 @@ rmSync("public/people", { recursive: true, force: true })
 if (valid.images.length) mkdirSync("public/people", { recursive: true })
 for (const { imageId } of valid.images) {
   copyFileSync(
-    `data/people/photos/${imageId}.jpg`,
+    `people-data/photos/${imageId}.jpg`,
     `public/people/${imageId}.jpg`
   )
 }
